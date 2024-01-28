@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://baadu0uur41xf"]
+
+[ext_resource type="Script" path="res://GameAssets/Hurtbox.cs" id="1_5onss"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ou62a"]
+
+[node name="Hurtbox" type="Area2D"]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_5onss")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ou62a")
+debug_color = Color(0.937255, 0.141176, 0.529412, 0.419608)

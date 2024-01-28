@@ -1,0 +1,276 @@
+[gd_scene load_steps=27 format=3 uid="uid://dvsx07cg5vdko"]
+
+[ext_resource type="Script" path="res://Enemies/Charger.cs" id="1_pdsv8"]
+[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/hurtbox.tscn" id="2_rom63"]
+[ext_resource type="Script" path="res://Enemies/Hitbox_Enemy.cs" id="3_cgwdo"]
+
+[sub_resource type="Animation" id="Animation_njaq1"]
+resource_name = "Attack"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:Speed")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0.0, 600.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitbox:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2, 2.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_8koru"]
+resource_name = "Attack_WindUp"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:Speed")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_j5wvh"]
+resource_name = "Die"
+length = 2.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"Despawn"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitbox:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_jywd1"]
+resource_name = "Hurt"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox:monitoring")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_notbt"]
+resource_name = "Idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:Speed")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitbox:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_s2pg7"]
+resource_name = "Move"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:Speed")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [40.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitbox:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b4ej1"]
+_data = {
+"Attack": SubResource("Animation_njaq1"),
+"Attack_WindUp": SubResource("Animation_8koru"),
+"Die": SubResource("Animation_j5wvh"),
+"Hurt": SubResource("Animation_jywd1"),
+"Idle": SubResource("Animation_notbt"),
+"Move": SubResource("Animation_s2pg7")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_go0ev"]
+animation = &"Attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cf8nc"]
+animation = &"Attack_WindUp"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jnnrl"]
+animation = &"Die"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lsc5q"]
+animation = &"Hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6ednm"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wmeei"]
+animation = &"Move"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2ry2o"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fpx6p"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8d6py"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_viw4c"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_weil3"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u7vg3"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_oyyi6"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_x8cu0"]
+states/Attack/node = SubResource("AnimationNodeAnimation_go0ev")
+states/Attack/position = Vector2(479, 100)
+states/Attack_WindUp/node = SubResource("AnimationNodeAnimation_cf8nc")
+states/Attack_WindUp/position = Vector2(630, 100)
+states/Die/node = SubResource("AnimationNodeAnimation_jnnrl")
+states/Die/position = Vector2(374, -48)
+states/Hurt/node = SubResource("AnimationNodeAnimation_lsc5q")
+states/Hurt/position = Vector2(289, -48)
+states/Idle/node = SubResource("AnimationNodeAnimation_6ednm")
+states/Idle/position = Vector2(323, 100)
+states/Move/node = SubResource("AnimationNodeAnimation_wmeei")
+states/Move/position = Vector2(323, 169)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_2ry2o"), "Idle", "Move", SubResource("AnimationNodeStateMachineTransition_fpx6p"), "Move", "Idle", SubResource("AnimationNodeStateMachineTransition_8d6py"), "Hurt", "Idle", SubResource("AnimationNodeStateMachineTransition_viw4c"), "Die", "Idle", SubResource("AnimationNodeStateMachineTransition_weil3"), "Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_u7vg3"), "Attack_WindUp", "Attack", SubResource("AnimationNodeStateMachineTransition_oyyi6")]
+graph_offset = Vector2(-104, -100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xgaik"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jro7l"]
+
+[node name="Charger" type="CharacterBody2D"]
+position = Vector2(480, -16)
+collision_layer = 2
+collision_mask = 12
+script = ExtResource("1_pdsv8")
+Speed = 40.0
+behaviourChangeTime_Max = 5.0
+behaviourChangeTime_Min = 2.0
+health_max = 40.0
+health_current = 40.0
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_b4ej1")
+}
+tree_root = SubResource("AnimationNodeStateMachine_x8cu0")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_b4ej1")
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_xgaik")
+
+[node name="Hurtbox" parent="." instance=ExtResource("2_rom63")]
+collision_layer = 34
+
+[node name="GroundCheck" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(-16, 16)
+target_position = Vector2(0, 160)
+collision_mask = 12
+collide_with_areas = true
+
+[node name="PlayerCheck" type="RayCast2D" parent="."]
+position = Vector2(-16, 0)
+target_position = Vector2(-96, 0)
+hit_from_inside = true
+collide_with_areas = true
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 33
+monitoring = false
+script = ExtResource("3_cgwdo")
+knockback = Vector2(240, 0)
+heavy = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_jro7l")
+
+[connection signal="body_entered" from="Hitbox" to="Hitbox" method="OnHurtboxEntered"]

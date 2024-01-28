@@ -1,0 +1,244 @@
+[gd_scene load_steps=31 format=3 uid="uid://di8eyihviqy0v"]
+
+[ext_resource type="Script" path="res://Enemies/DroppingPlasma.cs" id="1_idvhr"]
+[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/hurtbox.tscn" id="2_by4a8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmydg"]
+size = Vector2(32, 32)
+
+[sub_resource type="Animation" id="Animation_41dxm"]
+resource_name = "Attack"
+length = 2.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"Attack_Jump"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:Speed")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_obpa7"]
+resource_name = "Die"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:Speed")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_uhofm"]
+resource_name = "Drop"
+loop_mode = 1
+
+[sub_resource type="Animation" id="Animation_4k27n"]
+resource_name = "Hurt"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:Speed")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_r0l1d"]
+resource_name = "Idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:Speed")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_84jm6"]
+resource_name = "Idle_Ceiling"
+loop_mode = 1
+
+[sub_resource type="Animation" id="Animation_mjfq0"]
+resource_name = "Land"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"Activate"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_43x0h"]
+resource_name = "Moev"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:Speed")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [40.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ykgu0"]
+_data = {
+"Attack": SubResource("Animation_41dxm"),
+"Die": SubResource("Animation_obpa7"),
+"Drop": SubResource("Animation_uhofm"),
+"Hurt": SubResource("Animation_4k27n"),
+"Idle": SubResource("Animation_r0l1d"),
+"Idle_Ceiling": SubResource("Animation_84jm6"),
+"Land": SubResource("Animation_mjfq0"),
+"Move": SubResource("Animation_43x0h")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_35f0w"]
+animation = &"Attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e216w"]
+animation = &"Die"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ncjyr"]
+animation = &"Drop"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bstug"]
+animation = &"Hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3ubkj"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b8ybn"]
+animation = &"Idle_Ceiling"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2f2tk"]
+animation = &"Land"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_04kdf"]
+animation = &"Move"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1cqpn"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2xbsx"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_feous"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_syps1"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_btqne"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hwpwq"]
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nyu11"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3xvoi"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u640u"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_mc1lw"]
+states/Attack/node = SubResource("AnimationNodeAnimation_35f0w")
+states/Attack/position = Vector2(562, 16)
+states/Die/node = SubResource("AnimationNodeAnimation_e216w")
+states/Die/position = Vector2(617, 210)
+states/Drop/node = SubResource("AnimationNodeAnimation_ncjyr")
+states/Drop/position = Vector2(341, 106)
+states/Hurt/node = SubResource("AnimationNodeAnimation_bstug")
+states/Hurt/position = Vector2(529, 210)
+states/Idle/node = SubResource("AnimationNodeAnimation_3ubkj")
+states/Idle/position = Vector2(562, 106)
+states/Idle_Ceiling/node = SubResource("AnimationNodeAnimation_b8ybn")
+states/Idle_Ceiling/position = Vector2(341, 16)
+states/Land/node = SubResource("AnimationNodeAnimation_2f2tk")
+states/Land/position = Vector2(450, 106)
+states/Move/node = SubResource("AnimationNodeAnimation_04kdf")
+states/Move/position = Vector2(691, 106)
+states/Start/position = Vector2(341, -67)
+transitions = ["Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_1cqpn"), "Idle", "Move", SubResource("AnimationNodeStateMachineTransition_2xbsx"), "Move", "Idle", SubResource("AnimationNodeStateMachineTransition_feous"), "Start", "Idle_Ceiling", SubResource("AnimationNodeStateMachineTransition_syps1"), "Idle_Ceiling", "Drop", SubResource("AnimationNodeStateMachineTransition_btqne"), "Drop", "Land", SubResource("AnimationNodeStateMachineTransition_hwpwq"), "Land", "Idle", SubResource("AnimationNodeStateMachineTransition_nyu11"), "Hurt", "Idle", SubResource("AnimationNodeStateMachineTransition_3xvoi"), "Die", "Idle", SubResource("AnimationNodeStateMachineTransition_u640u")]
+graph_offset = Vector2(25, -113)
+
+[node name="DroppingPlasma" type="CharacterBody2D"]
+position = Vector2(968, -256)
+collision_layer = 2
+collision_mask = 12
+script = ExtResource("1_idvhr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_fmydg")
+
+[node name="Hurtbox" parent="." instance=ExtResource("2_by4a8")]
+collision_layer = 34
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ykgu0")
+}
+tree_root = SubResource("AnimationNodeStateMachine_mc1lw")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ykgu0")
+}
+
+[node name="GroundCheck" type="RayCast2D" parent="."]
+collision_mask = 12
+
+[node name="PlayerCheckDown" type="RayCast2D" parent="."]
+target_position = Vector2(0, 400)
+
+[node name="PlayerCheck" type="RayCast2D" parent="."]
+target_position = Vector2(-50, 0)

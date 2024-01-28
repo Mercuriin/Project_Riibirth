@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dyhcjsdnmd8od"]
+
+[ext_resource type="Script" path="res://Projectile.cs" id="1_7360p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yya2k"]
+radius = 4.0
+
+[node name="Projectile" type="Area2D"]
+position = Vector2(-248, 16)
+script = ExtResource("1_7360p")
+Velocity = Vector2(8, 0)
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_yya2k")
