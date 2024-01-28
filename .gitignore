@@ -10,4 +10,4 @@ export_presets.cfg
 .mono/
 data_*/
 
-.godot/mono/temp
+.godot/mono/temp/
