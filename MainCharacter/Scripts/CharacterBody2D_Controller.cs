@@ -522,8 +522,6 @@ public partial class CharacterBody2D_Controller : Hurtable
             HandleHit(damage);            
             return HitResult.Hit_Heavy;            
         }
-
-        return base.HandleHit(damage, knockback, knockback_Duration, heavy);
     }
 
     public IEnumerator<double> SlowmotionCoroutine(float length, float strength)
