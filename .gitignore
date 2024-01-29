@@ -1,5 +1,4 @@
 # Godot-specific ignores
-.godot\
 .godot/
 .import/
 export.cfg
@@ -12,4 +11,5 @@ export_presets.cfg
 .mono/
 data_*/
 
-.godot/editor/filesystem_cache8
+# visual studio stuff
+.vs/
