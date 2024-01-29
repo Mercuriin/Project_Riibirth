@@ -85,7 +85,6 @@ public partial class CharacterBody2D_Controller : Hurtable
             ClimbRays[i] = ray;
             i++;
         }
-        //ClimbBox = (ShapeCast2D)collider.GetChild(5);
     }
     public override void _Process(double delta)
     {
@@ -452,13 +451,6 @@ public partial class CharacterBody2D_Controller : Hurtable
                 weaponSystem.currentFirstWeapon.Attack_Forward_Airial();
             }
         }
-        //attackStringContinueTime_current = attackStringContinueTime_max;
-        //weaponSystem.currentFirstWeapon.Attack_Forward();
-        //stateMachine.Stop();
-
-        //stateMachine.Travel($"Riin_Attack_Daggers_Forward_0{attackString_counter + 1}");        
-        //attackString_counter++;
-        //attackString_counter %= attackString_count;
     }
 
     public void Parry()
@@ -466,8 +458,8 @@ public partial class CharacterBody2D_Controller : Hurtable
         if (IsOnFloor())
         {
             stateMachine.Travel("Riin_Parry");
+            //weaponSystem.currentFirstWeapon.Parry();
         }
-        //weaponSystem.currentFirstWeapon.Parry();
     }
 
     public bool IsAttackOver()
