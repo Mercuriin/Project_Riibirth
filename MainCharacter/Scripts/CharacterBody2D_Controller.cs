@@ -51,6 +51,7 @@ public partial class CharacterBody2D_Controller : Hurtable
 	int forwardChange = 1;
     bool lockDirection;
     bool inKnockback;
+    bool positionFrozen;
     public bool Jump_start { get; set; }
     public bool Jump_cancel { get; set; }
     bool fall;
@@ -88,6 +89,7 @@ public partial class CharacterBody2D_Controller : Hurtable
     }
     public override void _Process(double delta)
     {
+        if (positionFrozen) return;
         base._Process(delta);
 		//Animate();
         AdjustDirection();
@@ -107,6 +109,7 @@ public partial class CharacterBody2D_Controller : Hurtable
     }
     public override void _PhysicsProcess(double delta)
 	{
+        if (positionFrozen) return;
         //if (lockDirection) GD.Print("knockback : " + Velocity);
         velocity = Velocity;
 		// Add the gravity.
@@ -501,8 +504,9 @@ public partial class CharacterBody2D_Controller : Hurtable
         if(heavy)
         {
             //animator.Advance(stateMachine.GetCurrentLength());
-            //stateMachine.Travel("Riin_Parry_Hurt_Knockback_Loop");
-            Timing.RunCoroutine(HandleKnockback(knockback.X, knockback_Duration));
+            stateMachine.Travel("Riin_Hurt_Knockback_Start");
+            Timing.RunCoroutine(HandleKnockback(knockback.X * 1.5f, knockback_Duration));
+            Velocity = new Vector2(Velocity.X, -200);
             health_current -= damage;
             if(health_current <= 0) HandleDeath();
             HandleHit(damage);
@@ -564,6 +568,20 @@ public partial class CharacterBody2D_Controller : Hurtable
             
         lockDirection = false;
         InputManager.BlockInput_All = false;
+    }
+
+    
+    void CancelKnockback()
+    {
+        Timing.KillCoroutines();
+        inKnockback = false;
+        lockDirection = false;
+        InputManager.BlockInput_All = false;
+    }
+    public void FreezePosition(bool b)
+    {
+        CancelKnockback();
+        positionFrozen = b;
     }
 
     public bool isInKnockback()
