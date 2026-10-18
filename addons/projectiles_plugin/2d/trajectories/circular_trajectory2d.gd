@@ -12,4 +12,3 @@ func get_delta(delta: float, total_time: float) -> Vector2:
 	var prev: Vector2 = Vector2(sin(prev_t), cos(prev_t))
 	var new: Vector2 = Vector2(sin(current_t), cos(current_t))
 	return radius*(new - prev)
-
