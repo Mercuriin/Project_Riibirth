@@ -1,8 +1,8 @@
-[gd_scene load_steps=27 format=3 uid="uid://dvsx07cg5vdko"]
+[gd_scene format=3 uid="uid://dvsx07cg5vdko"]
 
-[ext_resource type="Script" path="res://Enemies/Charger.cs" id="1_pdsv8"]
-[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/hurtbox.tscn" id="2_rom63"]
-[ext_resource type="Script" path="res://Enemies/Hitbox_Enemy.cs" id="3_cgwdo"]
+[ext_resource type="Script" uid="uid://dq4bw5nf86q1x" path="res://Enemies/Charger.cs" id="1_pdsv8"]
+[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/components/hurtbox.tscn" id="2_rom63"]
+[ext_resource type="Script" uid="uid://brg4c48ojvwr7" path="res://Enemies/Hitbox_Enemy.cs" id="3_cgwdo"]
 
 [sub_resource type="Animation" id="Animation_njaq1"]
 resource_name = "Attack"

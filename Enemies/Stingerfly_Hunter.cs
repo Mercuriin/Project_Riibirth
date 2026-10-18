@@ -72,7 +72,6 @@ public partial class Stingerfly_Hunter : Hurtable
 
         if (NavigationAgent2D.IsNavigationFinished()) return;
         direction = Position.DirectionTo(NavigationAgent2D.GetNextPathPosition());
-        GD.Print("Direction ", direction);
         if (direction != Vector2.Zero)
         {
             velocity.X = direction.X * targetSpeed;
@@ -139,7 +138,6 @@ public partial class Stingerfly_Hunter : Hurtable
         
         if (Target != null && stateMachine.GetCurrentNode() != "Attack")
         {
-            GD.Print(Target.Name);
             if (playerCheck.GetCollisionPoint().X - Position.X <= 32)
                 stateMachine.Travel("Attack");
 

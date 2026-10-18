@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://2n7cuxo1a6uk"]
+
+[ext_resource type="PackedScene" uid="uid://cixfakw2nycqo" path="res://Enemies/scenes/enemy_base.tscn" id="1_uj88x"]
+[ext_resource type="Script" uid="uid://ur24eiyp2i28" path="res://Enemies/scenes/enemy_floater.gd" id="2_xtp7d"]
+[ext_resource type="Resource" uid="uid://bdh5myiwxo78k" path="res://Enemies/scenes/base_enemy_attack.tres" id="3_6j2ga"]
+[ext_resource type="Texture2D" uid="uid://bng6aapd3wqbw" path="res://Enemies/Sprites/Jelly.png" id="3_xtp7d"]
+[ext_resource type="Resource" uid="uid://varw3t1d1ejp" path="res://game_data/scan_data/fauna/floater.tres" id="5_v02vh"]
+
+[node name="EnemyFloater" unique_id=120642396 instance=ExtResource("1_uj88x")]
+script = ExtResource("2_xtp7d")
+attack = ExtResource("3_6j2ga")
+
+[node name="Sprite2D" parent="VisualRoot" parent_id_path=PackedInt32Array(1744357180) index="0" unique_id=1956784819]
+position = Vector2(0, 19)
+texture = ExtResource("3_xtp7d")
+
+[node name="Hitbox" parent="VisualRoot" parent_id_path=PackedInt32Array(1744357180) index="2" unique_id=606927238 node_paths=PackedStringArray("source")]
+source = NodePath("../..")
+
+[node name="Scannable" parent="." index="5" unique_id=1334607901]
+scan_entry = ExtResource("5_v02vh")

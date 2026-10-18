@@ -1,0 +1,173 @@
+[gd_scene load_steps=16 format=3 uid="uid://4icsgdvykshn"]
+
+[ext_resource type="Script" path="res://GiantSlime_FragmentDroplet.cs" id="1_ycnai"]
+[ext_resource type="Texture2D" uid="uid://dmny3tf5yn88x" path="res://Enemies/Sprites/Giant_Slime_Droplet.png" id="2_6lpjt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sdn21"]
+
+[sub_resource type="Animation" id="Animation_qjsuf"]
+resource_name = "Fall"
+length = 0.40001
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [7, 8, 9, 10]
+}
+
+[sub_resource type="Animation" id="Animation_xna2v"]
+resource_name = "Impact"
+length = 0.916675
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0833333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75, 0.833333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.916667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"Despawn"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ugpot"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_prbq7"]
+resource_name = "Spawn"
+length = 0.60001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"ActivateGravity"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, -16), Vector2(0, -12), Vector2(0, -8), Vector2(0, -4), Vector2(0, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vhohl"]
+_data = {
+"Fall": SubResource("Animation_qjsuf"),
+"Impact": SubResource("Animation_xna2v"),
+"RESET": SubResource("Animation_ugpot"),
+"Spawn": SubResource("Animation_prbq7")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7vjgx"]
+animation = &"Fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1igyn"]
+animation = &"Impact"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tls0q"]
+animation = &"Spawn"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cg28k"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_souv3"]
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rb6wh"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_vn3vc"]
+states/Fall/node = SubResource("AnimationNodeAnimation_7vjgx")
+states/Fall/position = Vector2(537, 80)
+states/Impact/node = SubResource("AnimationNodeAnimation_1igyn")
+states/Impact/position = Vector2(659, 80)
+states/Spawn/node = SubResource("AnimationNodeAnimation_tls0q")
+states/Spawn/position = Vector2(430, 80)
+transitions = ["Spawn", "Fall", SubResource("AnimationNodeStateMachineTransition_cg28k"), "Fall", "Impact", SubResource("AnimationNodeStateMachineTransition_souv3"), "Start", "Spawn", SubResource("AnimationNodeStateMachineTransition_rb6wh")]
+
+[node name="FragmentDroplet" type="CharacterBody2D"]
+collision_layer = 18
+collision_mask = 4
+script = ExtResource("1_ycnai")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_sdn21")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_6lpjt")
+hframes = 22
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_vhohl")
+}
+tree_root = SubResource("AnimationNodeStateMachine_vn3vc")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_vhohl")
+}

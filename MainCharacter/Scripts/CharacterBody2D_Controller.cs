@@ -10,64 +10,78 @@ using static Godot.TextServer;
 
 public partial class CharacterBody2D_Controller : Hurtable
 {
-	[Export] public float Speed = 160.0f;
-    [Export] public float TargetSpeed = 160.0f;
+    [Export] public float Speed = 160.0f;
+    private float _targetSpeed = 160.0f;
+
+    public float TargetSpeed
+    {
+        get => _targetSpeed;
+        set
+        {
+            _targetSpeed = value;
+        }
+    }
+    [Export] public int max_jumps;
     [Export] public float JumpVelocity = -400.0f;
+    [Export] public float DodgeVelocity = 500.0f;
     [Export] public float WallJumpVelocity = 400.0f;
     [Export] public float WallClimbJumpVelocity = 160.0f;
     [Export] public float MinJumpVelocity = -200.0f;
-    [Export] public Vector2 InputDirection { get; set;}
+    [Export] public Vector2 InputDirection { get; set; }
 
     [Export] public float CoyoteTimeGround_current = .1f;
     [Export] public float CoyoteTimeWall_current = .1f;
     [Export] public float CoyoteTime_max = .1f;
 
-	[Export] public float WallStickTime_Max = 3f;
+    [Export] public float WallStickTime_Max = 3f;
     [Export] public float WallStickTime_Current = 3f;
     [Export] public float WallUnstickTime_Max = .1f;
     [Export] public float WallUnstickTime_Current = .1f;
     [Export] public float WallStickCooldown_Max = .1f;
     [Export] public float WallStickCooldown_Current = .1f;
     [Export] public float WallSlideTime = 2f;
-	[Export] public float WallSlideSpeed = 80f;
+    [Export] public float WallSlideSpeed = 80f;
 
     [Export] public bool attacking;
     [Export] public bool recovering;
+    [Export] public bool isParrying;
+    [Export] public bool isIFraming;
+
     [Export] public float acceleration_grounded = 15f;
     [Export] public float acceleration_airial = 5f;
+    [Export] public float deceleration_grounded = 1200.0f;
+    [Export] public float deceleration_airial = 200.0f;
+    [Export] public ShapeCast2D ClimbBox;
+    [Export] public RayCast2D GroundRay;
+    [Export] public RayCast2D RoofRay;
 
     Vector2 velocity;
-	Vector2 scale;
+    Vector2 scale;
     // Get the gravity from the project settings to be synced with RigidBody nodes.
     public float gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle();
 
     public WeaponSystem weaponSystem;
-	AnimationTree animator;
+    AnimationTree animator;
     CollisionShape2D collider;
-	AnimationNodeStateMachinePlayback stateMachine;
-	Sprite2D spriteRenderer;
-    
-	public int forward = 1;
-	int forwardChange = 1;
+    AnimationNodeStateMachinePlayback stateMachine;
+    Sprite2D spriteRenderer;
+
+    public int forward = 1;
+    int forwardChange = 1;
     bool lockDirection;
     bool inKnockback;
     bool positionFrozen;
     public bool Jump_start { get; set; }
     public bool Jump_cancel { get; set; }
+    int jumps_left;
     bool fall;
-	bool grounded;
+    bool grounded;
     public bool canFootstool;
-    [Export] public bool isParrying;
-    [Export] public bool isIFraming;
-
     string lastAttack;
     int attackString_counter = 0;
     int attackString_count = 2;
 
     RayCast2D[] ClimbRays = new RayCast2D[5];
-    [Export] public ShapeCast2D ClimbBox;
-    [Export] public RayCast2D GroundRay;
-    [Export] public RayCast2D RoofRay;
 
     public delegate void forwardChangedDelegate();
     public forwardChangedDelegate forwardChangeEvent;
@@ -75,76 +89,82 @@ public partial class CharacterBody2D_Controller : Hurtable
     {
         base._Ready();
         weaponSystem = GetNode<WeaponSystem>("./WeaponSystem");
-		animator = GetNode<AnimationTree>("./AnimationTree");
-        stateMachine = (AnimationNodeStateMachinePlayback) animator.Get("parameters/playback");
+        animator = GetNode<AnimationTree>("./AnimationTree");
+        stateMachine = (AnimationNodeStateMachinePlayback)animator.Get("parameters/playback");
         collider = GetNode<CollisionShape2D>("./CollisionShape2D");
-		animator.Active = true;
+        animator.Active = true;
+
+        jumps_left = max_jumps;
 
         int i = 0;
-        foreach(RayCast2D ray in collider.GetChildren())
+        foreach (RayCast2D ray in collider.GetChildren())
         {
             ClimbRays[i] = ray;
             i++;
         }
+        AddToGroup("player");
     }
     public override void _Process(double delta)
     {
         if (positionFrozen) return;
         base._Process(delta);
-		//Animate();
         AdjustDirection();
-        
-        //attackStringContinueTime_current -= (float)delta;
-        //if (attackStringContinueTime_current < 0)
-        //{
-        //    attackString_counter = 0;
-        //}
-        //HandleLedgeClimb((float) delta);
+        animator.Set("parameters/Riin_Move/blend_position", Mathf.Abs(Velocity.X));
         ScanForLedge();
         if (Input.IsActionJustPressed("dodge"))
         {
             Dodge();
         }
-        
     }
     public override void _PhysicsProcess(double delta)
-	{
+    {
         if (positionFrozen) return;
         //if (lockDirection) GD.Print("knockback : " + Velocity);
         velocity = Velocity;
-		// Add the gravity.
-		
-		HandleCoyoteTime((float) delta);
+        // Add the gravity.
 
+        HandleCoyoteTime((float)delta);
 
-        if (Speed != TargetSpeed && !IsLedgeClimbing())
-        { 
-            TargetSpeed = Mathf.MoveToward(TargetSpeed, Speed, (float)delta * 400);
+        if (IsLedgeClimbing())
+        {
+            velocity.X = 0;
         }
-		if (InputDirection != Vector2.Zero)
-		{
-            float targetvelocityX = InputDirection.X * TargetSpeed;
-            velocity.X = IsOnFloor()
-                ? Mathf.Lerp(velocity.X, targetvelocityX, (float)delta * acceleration_grounded)
-                : Mathf.Lerp(velocity.X, targetvelocityX, (float)delta * acceleration_airial);
+        else
+        {
+            TargetSpeed = Mathf.MoveToward(
+                TargetSpeed,
+                Speed,
+                (float)delta * 4000
+            );
+            if (InputDirection != Vector2.Zero)
+            {
+                float targetvelocityX = InputDirection.X * TargetSpeed;
+                velocity.X = IsOnFloor()
+                    ? Mathf.Lerp(velocity.X, targetvelocityX, (float)delta * acceleration_grounded)
+                    : Mathf.Lerp(velocity.X, targetvelocityX, (float)delta * acceleration_airial);
+            }
+            else
+            {
+                velocity.X = Mathf.MoveToward(Velocity.X, 0, deceleration_grounded * (float)delta);
+            }
         }
-		else
-		{
-			velocity.X = Mathf.MoveToward(Velocity.X, 0, TargetSpeed);
-		}
         if (!IsOnFloor())
         {
             velocity.Y += gravity * (float)delta;
-            if(HandleWall() == LedgeInteraction.Stick) HandleWallStick((float)delta);
+
+            if (HandleWall() == LedgeInteraction.Stick) HandleWallStick((float)delta);
+        }
+        else
+        {
+            jumps_left = max_jumps;
         }
         if (Jump_start) HandleJump();
         if (Jump_cancel) CancelJump();
-        //if (!InputManager.BlockInput_All) HandleJump();
 
         Velocity = velocity;
 
-		MoveAndSlide();
-	}
+        MoveAndSlide();
+    }
 
     void OnAnimationFinished(StringName animation)
     {
@@ -159,10 +179,10 @@ public partial class CharacterBody2D_Controller : Hurtable
         string animName = animation.ToString();
         animName = animName.Remove(animName.Length - 3);
         if (animName.Split("_").Length == 4 && animName.Split("_")[3] == "Forward")
-        {            
+        {
             GD.Print("Forward Attack - Increase AttackString");
         }
-        if(animName.StartsWith("Riin"))
+        if (animName.StartsWith("Riin"))
         {
             GD.Print(animName);
         }
@@ -170,7 +190,7 @@ public partial class CharacterBody2D_Controller : Hurtable
 
     #region Movement Base
     void AdjustDirection()
-	{
+    {
         if (lockDirection) return;
         scale = Scale;
         if (velocity.X < 0) forwardChange = -1;
@@ -184,8 +204,8 @@ public partial class CharacterBody2D_Controller : Hurtable
         Scale = scale;
     }
 
-	void HandleCoyoteTime(double delta)
-	{
+    void HandleCoyoteTime(double delta)
+    {
         if (!IsOnFloor())
         {
             CoyoteTimeGround_current -= (float)delta;
@@ -206,33 +226,31 @@ public partial class CharacterBody2D_Controller : Hurtable
 
     public void HandleJump()
     {
-        //if (Input.IsActionJustPressed("jump"))
-        //{
-            if (IsOnFloor() || CoyoteTimeGround_current > 0)
-            {                
-                Jump();
-            }
-            else if (canFootstool)
-            {
-                FootStool();
-                canFootstool = false;
-            }
-            else if (IsOnWallOnly() || CoyoteTimeWall_current > 0)
-            {
-                velocity.X = (InputDirection.X == GetWallNormal().X ? WallJumpVelocity : WallClimbJumpVelocity) * GetWallNormal().X;
-                Jump();
-            }
-        //}
-        //if (Input.IsActionJustReleased("jump"))
-        //{
-        //    CancelJump();
-        //}
+        if (IsOnFloor() || CoyoteTimeGround_current > 0)
+        {
+            Jump();
+        }
+        else if (canFootstool)
+        {
+            FootStool();
+            canFootstool = false;
+        }
+        else if (IsOnWallOnly() || CoyoteTimeWall_current > 0)
+        {
+            velocity.X = (InputDirection.X == GetWallNormal().X ? WallJumpVelocity : WallClimbJumpVelocity) * GetWallNormal().X;
+            Jump();
+        }
+        else if (jumps_left > 0)
+        {
+            jumps_left--;
+            Jump();
+        }
         Jump_start = false;
     }
 
     void Dodge()
     {
-        TargetSpeed = 400.0f;
+        TargetSpeed = DodgeVelocity;
         stateMachine.Start("Riin_DodgeRoll");
     }
 
@@ -240,14 +258,14 @@ public partial class CharacterBody2D_Controller : Hurtable
     {
         velocity.Y = JumpVelocity;
     }
-	public void Jump()
-	{
+    public void Jump()
+    {
         velocity.Y = JumpVelocity;
-		if (stateMachine.GetCurrentNode() == "Riin_Jump_Land" || velocity.X != 0)
-		{
+        if (stateMachine.GetCurrentNode() == "Riin_Jump_Land" || velocity.X != 0)
+        {
             animator.Advance(stateMachine.GetCurrentLength());
             stateMachine.Start("Riin_Jump_Rise");
-		}
+        }
         else if (IsLedgeClimbing())
         {
             animator.Advance(stateMachine.GetCurrentLength());
@@ -262,7 +280,7 @@ public partial class CharacterBody2D_Controller : Hurtable
 
     void FootStool()
     {
-        velocity.Y = JumpVelocity;       
+        velocity.Y = JumpVelocity;
         animator.Advance(stateMachine.GetCurrentLength());
         stateMachine.Travel("Riin_Jump_Footstool");
     }
@@ -276,14 +294,14 @@ public partial class CharacterBody2D_Controller : Hurtable
     #endregion
     #region Movement Wall
     void HandleWallStick(float delta)
-    {        
+    {
         if (IsOnWallOnly())
         {
-            if(InputDirection.X == GetWallNormal().X && WallUnstickTime_Current > 0)
+            if (InputDirection.X == GetWallNormal().X && WallUnstickTime_Current > 0)
             {
                 velocity.X = 0;
                 WallUnstickTime_Current -= delta;
-            } 
+            }
             else
             {
                 WallUnstickTime_Current = WallUnstickTime_Max;
@@ -292,7 +310,7 @@ public partial class CharacterBody2D_Controller : Hurtable
             {
                 velocity.Y = 0;
             }
-            WallStickTime_Current -= delta;            
+            WallStickTime_Current -= delta;
         }
         else WallStickTime_Current = WallStickTime_Max;
 
@@ -308,7 +326,7 @@ public partial class CharacterBody2D_Controller : Hurtable
             if (ClimbBox.IsColliding())
             {
                 Vector2 temp = ClimbBox.Position;
-                temp.Y = Mathf.MoveToward(temp.Y, maxY, delta * moveSpeed);                
+                temp.Y = Mathf.MoveToward(temp.Y, maxY, delta * moveSpeed);
                 ClimbBox.Position = temp;
             }
             else
@@ -402,7 +420,7 @@ public partial class CharacterBody2D_Controller : Hurtable
     }
 
 
-    
+
     public bool IsLedgeClimbing()
     {
         return stateMachine.GetCurrentNode() == "Riin_LedgeClimb_Full"
@@ -478,12 +496,12 @@ public partial class CharacterBody2D_Controller : Hurtable
     {
         GD.Print("hit");
         Velocity = new Vector2(Velocity.X, -300f);
-        
+
     }
 
     public override HitResult HandleHit(int damage, Vector2 knockback, float knockback_Duration, bool heavy)
     {
-        if(isIFraming)
+        if (isIFraming)
         {
             return HitResult.IFrame;
         }
@@ -501,31 +519,30 @@ public partial class CharacterBody2D_Controller : Hurtable
                 return HitResult.Parry;
             }
         }
-        if(heavy)
+        if (heavy)
         {
-            //animator.Advance(stateMachine.GetCurrentLength());
             stateMachine.Travel("Riin_Hurt_Knockback_Start");
             Timing.RunCoroutine(HandleKnockback(knockback.X * 1.5f, knockback_Duration));
             Velocity = new Vector2(Velocity.X, -200);
             health_current -= damage;
-            if(health_current <= 0) HandleDeath();
+            if (health_current <= 0) HandleDeath();
             HandleHit(damage);
             return HitResult.Hit_Heavy;
         }
         else
         {
             Timing.RunCoroutine(HandleKnockback(knockback.X, knockback_Duration));
-            HandleHit(damage);            
-            return HitResult.Hit_Heavy;            
+            HandleHit(damage);
+            return HitResult.Hit_Heavy;
         }
     }
 
     public IEnumerator<double> SlowmotionCoroutine(float length, float strength)
     {
         Mathf.Clamp(strength, 1, 100);
-        int targetSlowmotionTimeInFrames = (int) (Engine.GetFramesPerSecond() * length);
+        int targetSlowmotionTimeInFrames = (int)(Engine.GetFramesPerSecond() * length);
         int targetFootstoolFrames = targetSlowmotionTimeInFrames / 2;
-        Engine.TimeScale = 1/strength;
+        Engine.TimeScale = 1 / strength;
         for (int i = 0; i < targetSlowmotionTimeInFrames; i++)
         {
             if (!IsOnFloor() && Velocity.Y > 0)
@@ -533,7 +550,7 @@ public partial class CharacterBody2D_Controller : Hurtable
                 Velocity = new Vector2(Velocity.X, 0);
 
             }
-            if(i >= targetFootstoolFrames)
+            if (i >= targetFootstoolFrames)
             {
                 canFootstool = true;
             }
@@ -544,33 +561,32 @@ public partial class CharacterBody2D_Controller : Hurtable
     }
 
     public IEnumerator<double> HandleKnockback(float knockback, float duration = 1)
-    {        
+    {
         int knockbackTimeInFrames = (int)(duration * Engine.GetFramesPerSecond());
         lockDirection = true;
         inKnockback = true;
         InputManager.BlockInput_All = true;
 
         for (int i = 0; i < knockbackTimeInFrames; i++)
-        {            
+        {
             Velocity = new Vector2(knockback, Velocity.Y);
-            knockback = (float) Mathf.Lerp(knockback, 0, 1/Engine.GetFramesPerSecond() * 1.5);
+            knockback = (float)Mathf.Lerp(knockback, 0, 1 / Engine.GetFramesPerSecond() * 1.5);
             //GD.Print(knockback);
             MoveAndSlide();
-            
+
             yield return Timing.WaitForOneFrame;
         }
         Velocity = Vector2.Zero;
         inKnockback = false;
-        while (stateMachine.GetCurrentNode().ToString().EndsWith("Knockback_End") || stateMachine.GetCurrentNode().ToString().EndsWith("Knockback_Loop")) 
+        while (stateMachine.GetCurrentNode().ToString().EndsWith("Knockback_End") || stateMachine.GetCurrentNode().ToString().EndsWith("Knockback_Loop"))
         {
             yield return Timing.WaitForOneFrame;
         }
-            
+
         lockDirection = false;
         InputManager.BlockInput_All = false;
     }
 
-    
     void CancelKnockback()
     {
         Timing.KillCoroutines();
@@ -585,7 +601,7 @@ public partial class CharacterBody2D_Controller : Hurtable
     }
 
     public bool isInKnockback()
-    {        
+    {
         return inKnockback;
     }
     #endregion    

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://day686vlinktq"]
+
+[ext_resource type="Script" uid="uid://bec3icp2bkgcb" path="res://GameAssets/systems/room.gd" id="1_10mb1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2r4fr"]
+size = Vector2(640, 360)
+
+[node name="Room" type="Area2D" unique_id=1144538229]
+script = ExtResource("1_10mb1")
+dimensions = Vector2(160, 160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1016459921]
+shape = SubResource("RectangleShape2D_2r4fr")
+metadata/_edit_lock_ = true
+
+[node name="EnemyContainer" type="Node2D" parent="." unique_id=578079549]

@@ -1,8 +1,12 @@
-[gd_scene load_steps=26 format=3 uid="uid://dmip4ereju8gc"]
+<<<<<<< Updated upstream
+[gd_scene load_steps=25 format=3 uid="uid://dmip4ereju8gc"]
+=======
+[gd_scene format=3 uid="uid://dmip4ereju8gc"]
+>>>>>>> Stashed changes
 
-[ext_resource type="Script" path="res://Enemies/AmorphousPlasma.cs" id="1_hf4dd"]
+[ext_resource type="Script" uid="uid://ds7421qxloriv" path="res://Enemies/AmorphousPlasma.cs" id="1_hf4dd"]
 [ext_resource type="Animation" uid="uid://0tlttcdqrnnd" path="res://Enemies/Animations/Attack_Jump.res" id="2_xnfs2"]
-[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/hurtbox.tscn" id="3_hvpip"]
+[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/components/hurtbox.tscn" id="3_hvpip"]
 
 [sub_resource type="Animation" id="Animation_hoi85"]
 resource_name = "Attack_Spikes"

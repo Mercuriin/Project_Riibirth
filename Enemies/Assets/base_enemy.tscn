@@ -1,28 +1,26 @@
-[gd_scene load_steps=4 format=3 uid="uid://dxsgrk0u80rn1"]
+[gd_scene format=3 uid="uid://dxsgrk0u80rn1"]
 
-[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/hurtbox.tscn" id="1_a4y22"]
+[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/components/hurtbox.tscn" id="1_a4y22"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmydg"]
 size = Vector2(32, 32)
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_mc1lw"]
 
-[node name="BaseEnemy" type="CharacterBody2D"]
-visible = false
-position = Vector2(-184, 0)
+[node name="BaseEnemy" type="CharacterBody2D" unique_id=742051765]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1569634191]
 shape = SubResource("RectangleShape2D_fmydg")
 
-[node name="Hurtbox" parent="." instance=ExtResource("1_a4y22")]
+[node name="Hurtbox" parent="." unique_id=361748283 instance=ExtResource("1_a4y22")]
 
-[node name="AnimationTree" type="AnimationTree" parent="."]
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=463129370]
 tree_root = SubResource("AnimationNodeStateMachine_mc1lw")
 anim_player = NodePath("../AnimationPlayer")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2068116025]
 
-[node name="GroundCheck" type="RayCast2D" parent="."]
+[node name="GroundCheck" type="RayCast2D" parent="." unique_id=557102522]
 collision_mask = 12
 
-[node name="PlayerCheck" type="RayCast2D" parent="."]
+[node name="PlayerCheck" type="RayCast2D" parent="." unique_id=1386761490]

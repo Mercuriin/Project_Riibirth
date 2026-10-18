@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dxaxevx658w8l"]
+
+[ext_resource type="PackedScene" uid="uid://cixfakw2nycqo" path="res://Enemies/scenes/enemy_base.tscn" id="1_u3yyj"]
+[ext_resource type="Script" uid="uid://6slfj8q8p03e" path="res://Enemies/scenes/enemy_spitter.gd" id="2_58uxi"]
+[ext_resource type="PackedScene" uid="uid://vpaoywrd5tp0" path="res://GameAssets/components/projectile.tscn" id="3_58uxi"]
+[ext_resource type="Script" uid="uid://10j1ece3tcxm" path="res://GameAssets/components/projectile_launcher.gd" id="3_bh1ut"]
+[ext_resource type="Script" uid="uid://cvqijwvtsqmrc" path="res://MainCharacter/Scripts/weapons/attack.gd" id="4_bh1ut"]
+[ext_resource type="Resource" uid="uid://bp1mxywoj8ou7" path="res://game_data/scan_data/fauna/spitter.tres" id="6_bh1ut"]
+
+[sub_resource type="Resource" id="Resource_q8xb2"]
+script = ExtResource("4_bh1ut")
+damage = 20
+hitlag_length = 0.2
+shake_strength = 1.0
+knockback_strength = 200.0
+knockback_duration = 0.2
+launch_angle = 30.0
+metadata/_custom_type_script = "uid://cvqijwvtsqmrc"
+
+[node name="EnemySpitter" unique_id=120642396 instance=ExtResource("1_u3yyj")]
+script = ExtResource("2_58uxi")
+projectile_attack = SubResource("Resource_q8xb2")
+direction = -1
+attack = SubResource("Resource_q8xb2")
+
+[node name="ProjectileLauncher" type="Node2D" parent="." index="5" unique_id=1694685592]
+position = Vector2(0, -8)
+script = ExtResource("3_bh1ut")
+projectile_scene = ExtResource("3_58uxi")
+metadata/_custom_type_script = "uid://10j1ece3tcxm"
+
+[node name="Scannable" parent="." index="6" unique_id=1334607901]
+scan_entry = ExtResource("6_bh1ut")

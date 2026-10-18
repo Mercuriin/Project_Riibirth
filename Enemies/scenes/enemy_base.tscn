@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cixfakw2nycqo"]
+
+[ext_resource type="Script" uid="uid://6qhpdpf13luk" path="res://GameAssets/components/hurtbox.gd" id="1_22tbk"]
+[ext_resource type="Texture2D" uid="uid://csdvnd66tvy7a" path="res://Enemies/Sprites/Slime.png" id="2_d5vxs"]
+[ext_resource type="Script" uid="uid://dth6owxuhnfr2" path="res://GameAssets/components/health_system.gd" id="2_hlpgm"]
+[ext_resource type="Script" uid="uid://dj75m5h6qmg2m" path="res://GameAssets/components/hitbox.gd" id="2_jbumy"]
+[ext_resource type="Script" uid="uid://l01y20oixpqt" path="res://GameAssets/components/scannable.gd" id="5_r1gef"]
+[ext_resource type="Script" uid="uid://folyvnsgkvm7" path="res://game_data/setup_scene_helper.gd" id="6_xqhw1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jbumy"]
+radius = 8.0
+height = 20.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4vfbv"]
+radius = 8.0
+height = 20.0
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_d5vxs"]
+graph_offset = Vector2(-98, -90)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hlpgm"]
+radius = 8.0
+height = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r1gef"]
+
+[node name="EnemyBase" type="CharacterBody2D" unique_id=120642396]
+collision_layer = 2
+collision_mask = 4
+
+[node name="HealthSystem" type="Node2D" parent="." unique_id=1925905404]
+unique_name_in_owner = true
+script = ExtResource("2_hlpgm")
+metadata/_custom_type_script = "uid://dth6owxuhnfr2"
+
+[node name="VisualRoot" type="Node2D" parent="." unique_id=1744357180]
+position = Vector2(0, -16)
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualRoot" unique_id=1956784819]
+texture = ExtResource("2_d5vxs")
+
+[node name="Hurtbox" type="Area2D" parent="VisualRoot" unique_id=1542047226]
+unique_name_in_owner = true
+position = Vector2(0, 8)
+rotation = 1.5707964
+collision_layer = 66
+collision_mask = 0
+script = ExtResource("1_22tbk")
+metadata/_custom_type_script = "uid://6qhpdpf13luk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisualRoot/Hurtbox" unique_id=1396648509]
+shape = SubResource("CapsuleShape2D_jbumy")
+debug_color = Color(0.9548355, 0.09537437, 0.48270333, 0.41960785)
+
+[node name="Hitbox" type="Area2D" parent="VisualRoot" unique_id=606927238]
+unique_name_in_owner = true
+position = Vector2(0, 8)
+rotation = 1.5707964
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("2_jbumy")
+metadata/_custom_type_script = "uid://dj75m5h6qmg2m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisualRoot/Hitbox" unique_id=1954595305]
+shape = SubResource("CapsuleShape2D_4vfbv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1647754355]
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1063288307]
+tree_root = SubResource("AnimationNodeStateMachine_d5vxs")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1779368841]
+position = Vector2(0, -8)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_hlpgm")
+
+[node name="Scannable" type="Area2D" parent="." unique_id=1334607901]
+position = Vector2(0, -8)
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("5_r1gef")
+metadata/_custom_type_script = "uid://l01y20oixpqt"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scannable" unique_id=2073152670]
+shape = SubResource("CircleShape2D_r1gef")
+
+[node name="EditorComponent" type="Node2D" parent="." unique_id=1632761060]
+script = ExtResource("6_xqhw1")

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://n5y22gc0uex7"]
+
+[ext_resource type="Texture2D" uid="uid://dkhd2v6tjq6x6" path="res://Sprites/interactable/Forest_Breakable_Wall_Right.png" id="1_e3ryc"]
+[ext_resource type="Script" uid="uid://6qhpdpf13luk" path="res://GameAssets/components/hurtbox.gd" id="2_hrxad"]
+[ext_resource type="Script" uid="uid://dth6owxuhnfr2" path="res://GameAssets/components/health_system.gd" id="3_a5njl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tahrd"]
+
+[node name="BreakableWall" type="Node2D" unique_id=935943222]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=443346708]
+texture = ExtResource("1_e3ryc")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1029942280]
+position = Vector2(0, -32)
+texture = ExtResource("1_e3ryc")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=23051365]
+collision_layer = 68
+collision_mask = 0
+script = ExtResource("2_hrxad")
+metadata/_custom_type_script = "uid://6qhpdpf13luk"
+
+[node name="HealthSystem" type="Node2D" parent="." unique_id=1716296673]
+script = ExtResource("3_a5njl")
+metadata/_custom_type_script = "uid://dth6owxuhnfr2"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2036699157]
+sprite_frames = SubResource("SpriteFrames_tahrd")

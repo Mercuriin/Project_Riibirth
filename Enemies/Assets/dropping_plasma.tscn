@@ -1,7 +1,11 @@
-[gd_scene load_steps=32 format=3 uid="uid://di8eyihviqy0v"]
+<<<<<<< Updated upstream
+[gd_scene load_steps=31 format=3 uid="uid://di8eyihviqy0v"]
+=======
+[gd_scene format=3 uid="uid://di8eyihviqy0v"]
+>>>>>>> Stashed changes
 
-[ext_resource type="Script" path="res://Enemies/DroppingPlasma.cs" id="1_idvhr"]
-[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/hurtbox.tscn" id="2_by4a8"]
+[ext_resource type="Script" uid="uid://bgu3wo2tqhqdp" path="res://Enemies/DroppingPlasma.cs" id="1_idvhr"]
+[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/components/hurtbox.tscn" id="2_by4a8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmydg"]
 size = Vector2(32, 32)

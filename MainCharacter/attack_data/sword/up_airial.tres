@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Attack" format=3 uid="uid://bpd8cb3ke1t2l"]
+
+[ext_resource type="Script" uid="uid://cvqijwvtsqmrc" path="res://MainCharacter/Scripts/weapons/attack.gd" id="1_vyo6s"]
+
+[resource]
+script = ExtResource("1_vyo6s")
+attack_name = "Up_Airial"
+damage = 10
+hitlag_length = 0.1
+shake_strength = 1.0
+metadata/_custom_type_script = "uid://cvqijwvtsqmrc"

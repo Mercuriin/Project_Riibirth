@@ -1,0 +1,2 @@
+extends AbilityNode
+class_name DoubleJumpAbility

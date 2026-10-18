@@ -4,11 +4,11 @@ using System;
 public partial class Weapon_Daggers : WeaponBase
 {
     [Export] public bool swapFinesseTalent;
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-		base._Ready();
-	}
+    // Called when the node enters the scene tree for the first time.
+    public override void _Ready()
+    {
+        base._Ready();
+    }
 
     // Called every frame. 'delta' is the elapsed time since the previous frame.
     public override void _Process(double delta)
@@ -23,12 +23,11 @@ public partial class Weapon_Daggers : WeaponBase
     public override void Attack_Forward()
     {
         base.Attack_Forward();
-         
+
     }
 
     public override void Attack_Up()
     {
-        //subStateMachine.Start($"Riin_Attack_{weaponName}_{attacks[1]}");
         base.Attack_Up();
     }
 

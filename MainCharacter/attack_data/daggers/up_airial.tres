@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Attack" format=3 uid="uid://r8rm8ahqxuec"]
+
+[ext_resource type="Script" uid="uid://cvqijwvtsqmrc" path="res://MainCharacter/Scripts/weapons/attack.gd" id="1_hguyd"]
+
+[resource]
+script = ExtResource("1_hguyd")
+attack_name = "Up_Airial"
+metadata/_custom_type_script = "uid://cvqijwvtsqmrc"

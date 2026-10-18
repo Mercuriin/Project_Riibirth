@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://s4drmif7pu4m"]
+
+[ext_resource type="PackedScene" uid="uid://cixfakw2nycqo" path="res://Enemies/scenes/enemy_base.tscn" id="1_mrw3w"]
+[ext_resource type="Script" uid="uid://bwmh6ffa073io" path="res://Enemies/scenes/enemy_crawler.gd" id="2_ahxi2"]
+[ext_resource type="Resource" uid="uid://bdh5myiwxo78k" path="res://Enemies/scenes/base_enemy_attack.tres" id="3_u3u06"]
+[ext_resource type="Resource" uid="uid://b4pixfmdf2vjr" path="res://game_data/scan_data/fauna/crawler.tres" id="4_2467t"]
+
+[node name="EnemyCrawler" unique_id=120642396 instance=ExtResource("1_mrw3w")]
+script = ExtResource("2_ahxi2")
+attack = ExtResource("3_u3u06")
+
+[node name="FloorRay" type="RayCast2D" parent="." index="5" unique_id=1081516877]
+position = Vector2(10, 0)
+collision_mask = 4
+
+[node name="Scannable" parent="." index="6" unique_id=1334607901]
+scan_entry = ExtResource("4_2467t")

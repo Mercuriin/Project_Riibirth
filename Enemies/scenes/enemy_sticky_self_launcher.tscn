@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://bx7uq7nfemdtn"]
+
+[ext_resource type="PackedScene" uid="uid://cixfakw2nycqo" path="res://Enemies/scenes/enemy_base.tscn" id="1_uc6s7"]
+[ext_resource type="Script" uid="uid://cy0khbgjbhfig" path="res://enemy_sticky_self_launcher.gd" id="2_6kv53"]
+[ext_resource type="Resource" uid="uid://bdh5myiwxo78k" path="res://Enemies/scenes/base_enemy_attack.tres" id="3_utw16"]
+
+[sub_resource type="Animation" id="Animation_uc6s7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualRoot:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_6kv53"]
+resource_name = "alert"
+
+[sub_resource type="Animation" id="Animation_utw16"]
+resource_name = "attack"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"attack_target"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_w2lat"]
+resource_name = "die"
+
+[sub_resource type="Animation" id="Animation_0yh6b"]
+resource_name = "idle"
+
+[sub_resource type="Animation" id="Animation_vt70j"]
+resource_name = "notice"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualRoot:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lgoev"]
+resource_name = "recover"
+
+[sub_resource type="Animation" id="Animation_wjqbx"]
+resource_name = "relax"
+
+[sub_resource type="Animation" id="Animation_ijblp"]
+resource_name = "windup"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualRoot:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"aim_at_target"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_in1oe"]
+_data = {
+&"RESET": SubResource("Animation_uc6s7"),
+&"alert": SubResource("Animation_6kv53"),
+&"attack": SubResource("Animation_utw16"),
+&"die": SubResource("Animation_w2lat"),
+&"idle": SubResource("Animation_0yh6b"),
+&"notice": SubResource("Animation_vt70j"),
+&"recover": SubResource("Animation_lgoev"),
+&"relax": SubResource("Animation_wjqbx"),
+&"windup": SubResource("Animation_ijblp")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_460qm"]
+animation = &"alert"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nwllc"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0vxif"]
+animation = &"die"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ngqce"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gdiad"]
+animation = &"notice"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8t325"]
+animation = &"recover"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dlecw"]
+animation = &"relax"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oqg0h"]
+animation = &"windup"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wgwnx"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v00of"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_c6i3q"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_d6h4r"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_eblg5"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_h221v"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8a8pc"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ga15k"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hxygm"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wbcrj"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_yfdlk"]
+states/Start/position = Vector2(129, 100)
+states/alert/node = SubResource("AnimationNodeAnimation_460qm")
+states/alert/position = Vector2(321, -76)
+states/attack/node = SubResource("AnimationNodeAnimation_nwllc")
+states/attack/position = Vector2(598, 5)
+states/die/node = SubResource("AnimationNodeAnimation_0vxif")
+states/die/position = Vector2(757, 208)
+states/idle/node = SubResource("AnimationNodeAnimation_ngqce")
+states/idle/position = Vector2(321, 100)
+states/notice/node = SubResource("AnimationNodeAnimation_gdiad")
+states/notice/position = Vector2(271, 5)
+states/recover/node = SubResource("AnimationNodeAnimation_8t325")
+states/recover/position = Vector2(598, 100)
+states/relax/node = SubResource("AnimationNodeAnimation_dlecw")
+states/relax/position = Vector2(362, 5)
+states/windup/node = SubResource("AnimationNodeAnimation_oqg0h")
+states/windup/position = Vector2(598, -76)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_wgwnx"), "windup", "attack", SubResource("AnimationNodeStateMachineTransition_v00of"), "attack", "recover", SubResource("AnimationNodeStateMachineTransition_c6i3q"), "alert", "relax", SubResource("AnimationNodeStateMachineTransition_d6h4r"), "notice", "alert", SubResource("AnimationNodeStateMachineTransition_eblg5"), "idle", "notice", SubResource("AnimationNodeStateMachineTransition_h221v"), "relax", "idle", SubResource("AnimationNodeStateMachineTransition_8a8pc"), "alert", "windup", SubResource("AnimationNodeStateMachineTransition_ga15k"), "recover", "idle", SubResource("AnimationNodeStateMachineTransition_hxygm"), "recover", "alert", SubResource("AnimationNodeStateMachineTransition_wbcrj")]
+graph_offset = Vector2(-88, -135)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uc6s7"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w2lat"]
+radius = 300.0
+
+[node name="EnemyStickySelfLauncher" unique_id=120642396 instance=ExtResource("1_uc6s7")]
+script = ExtResource("2_6kv53")
+attack = ExtResource("3_utw16")
+
+[node name="Hurtbox" parent="VisualRoot" parent_id_path=PackedInt32Array(1744357180) index="1" unique_id=1542047226]
+visible = false
+
+[node name="Hitbox" parent="VisualRoot" parent_id_path=PackedInt32Array(1744357180) index="2" unique_id=606927238]
+visible = false
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=1647754355]
+libraries/ = SubResource("AnimationLibrary_in1oe")
+
+[node name="AnimationTree" parent="." index="3" unique_id=1063288307]
+tree_root = SubResource("AnimationNodeStateMachine_yfdlk")
+
+[node name="CollisionShape2D" parent="." index="4" unique_id=1779368841]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_uc6s7")
+
+[node name="Scannable" parent="." index="5" unique_id=1334607901]
+visible = false
+
+[node name="PlayerDetector" type="Area2D" parent="." index="6" unique_id=1149957636]
+visible = false
+position = Vector2(0, -8)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" index="0" unique_id=701031710]
+shape = SubResource("CircleShape2D_w2lat")
