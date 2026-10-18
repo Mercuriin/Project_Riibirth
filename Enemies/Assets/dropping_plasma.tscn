@@ -1,7 +1,11 @@
+<<<<<<< Updated upstream
 [gd_scene load_steps=31 format=3 uid="uid://di8eyihviqy0v"]
+=======
+[gd_scene format=3 uid="uid://di8eyihviqy0v"]
+>>>>>>> Stashed changes
 
-[ext_resource type="Script" path="res://Enemies/DroppingPlasma.cs" id="1_idvhr"]
-[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/hurtbox.tscn" id="2_by4a8"]
+[ext_resource type="Script" uid="uid://bgu3wo2tqhqdp" path="res://Enemies/DroppingPlasma.cs" id="1_idvhr"]
+[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/components/hurtbox.tscn" id="2_by4a8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmydg"]
 size = Vector2(32, 32)
@@ -209,11 +213,15 @@ states/Start/position = Vector2(341, -67)
 transitions = ["Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_1cqpn"), "Idle", "Move", SubResource("AnimationNodeStateMachineTransition_2xbsx"), "Move", "Idle", SubResource("AnimationNodeStateMachineTransition_feous"), "Start", "Idle_Ceiling", SubResource("AnimationNodeStateMachineTransition_syps1"), "Idle_Ceiling", "Drop", SubResource("AnimationNodeStateMachineTransition_btqne"), "Drop", "Land", SubResource("AnimationNodeStateMachineTransition_hwpwq"), "Land", "Idle", SubResource("AnimationNodeStateMachineTransition_nyu11"), "Hurt", "Idle", SubResource("AnimationNodeStateMachineTransition_3xvoi"), "Die", "Idle", SubResource("AnimationNodeStateMachineTransition_u640u")]
 graph_offset = Vector2(25, -113)
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_aprla"]
+size = Vector2(16, 16)
+
 [node name="DroppingPlasma" type="CharacterBody2D"]
 position = Vector2(968, -256)
 collision_layer = 2
 collision_mask = 12
 script = ExtResource("1_idvhr")
+Speed = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_fmydg")
@@ -242,3 +250,6 @@ target_position = Vector2(0, 400)
 
 [node name="PlayerCheck" type="RayCast2D" parent="."]
 target_position = Vector2(-50, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("PlaceholderTexture2D_aprla")

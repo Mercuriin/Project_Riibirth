@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ScanEntry" format=3 uid="uid://varw3t1d1ejp"]
+
+[ext_resource type="Script" uid="uid://dluev0dkrqv2n" path="res://GameAssets/systems/scan_entry.gd" id="1_chn4p"]
+
+[resource]
+script = ExtResource("1_chn4p")
+metadata/_custom_type_script = "uid://dluev0dkrqv2n"

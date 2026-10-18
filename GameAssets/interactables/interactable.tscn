@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b2c3rfgkcex14"]
+
+[ext_resource type="Script" uid="uid://c64l2dbv03k5e" path="res://GameAssets/interactables/interactable.gd" id="1_a7n7q"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_a7n7q"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jewc6"]
+
+[node name="Interactable" type="Area2D" unique_id=82460740]
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("1_a7n7q")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1276544531]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+fill_mode = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=494553388]
+texture = SubResource("PlaceholderTexture2D_a7n7q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1613798532]
+shape = SubResource("RectangleShape2D_jewc6")

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dpjmqvrfusl3a"]
+
+[ext_resource type="PackedScene" uid="uid://cixfakw2nycqo" path="res://Enemies/scenes/enemy_base.tscn" id="1_amscu"]
+[ext_resource type="Script" uid="uid://bg2t1dgfcvmie" path="res://Enemies/scenes/enemy_sticky_crawler.gd" id="2_6pg8l"]
+[ext_resource type="Resource" uid="uid://bdh5myiwxo78k" path="res://Enemies/scenes/base_enemy_attack.tres" id="3_6pg8l"]
+[ext_resource type="Resource" uid="uid://bfc83i25kewfs" path="res://game_data/scan_data/fauna/sticky_crawler.tres" id="4_vxb6r"]
+
+[node name="EnemyStickyCrawler" unique_id=120642396 instance=ExtResource("1_amscu")]
+script = ExtResource("2_6pg8l")
+attack = ExtResource("3_6pg8l")
+
+[node name="VisualRoot" parent="." index="1" unique_id=1744357180]
+position = Vector2(0, 0)
+
+[node name="Sprite2D" parent="VisualRoot" index="0" unique_id=1956784819]
+position = Vector2(0, -16)
+
+[node name="Hurtbox" parent="VisualRoot" index="1" unique_id=1542047226]
+position = Vector2(0, -8)
+
+[node name="Hitbox" parent="VisualRoot" index="2" unique_id=606927238]
+position = Vector2(0, -8)
+
+[node name="SurfaceRay" type="RayCast2D" parent="." index="5" unique_id=316339273]
+position = Vector2(0, -8)
+target_position = Vector2(0, 10)
+collision_mask = 4
+
+[node name="LookAheadSurfaceRay" type="RayCast2D" parent="." index="6" unique_id=205458957]
+position = Vector2(11, 3)
+target_position = Vector2(-12, 0)
+collision_mask = 4
+
+[node name="ForwardRay" type="RayCast2D" parent="." index="7" unique_id=1444437233]
+position = Vector2(0, -8)
+target_position = Vector2(10, 0)
+collision_mask = 4
+
+[node name="Scannable" parent="." index="8" unique_id=1334607901]
+scan_entry = ExtResource("4_vxb6r")

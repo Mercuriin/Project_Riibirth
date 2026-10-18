@@ -1,8 +1,12 @@
+<<<<<<< Updated upstream
 [gd_scene load_steps=25 format=3 uid="uid://dmip4ereju8gc"]
+=======
+[gd_scene format=3 uid="uid://dmip4ereju8gc"]
+>>>>>>> Stashed changes
 
-[ext_resource type="Script" path="res://Enemies/AmorphousPlasma.cs" id="1_hf4dd"]
+[ext_resource type="Script" uid="uid://ds7421qxloriv" path="res://Enemies/AmorphousPlasma.cs" id="1_hf4dd"]
 [ext_resource type="Animation" uid="uid://0tlttcdqrnnd" path="res://Enemies/Animations/Attack_Jump.res" id="2_xnfs2"]
-[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/hurtbox.tscn" id="3_hvpip"]
+[ext_resource type="PackedScene" uid="uid://baadu0uur41xf" path="res://GameAssets/components/hurtbox.tscn" id="3_hvpip"]
 
 [sub_resource type="Animation" id="Animation_hoi85"]
 resource_name = "Attack_Spikes"
@@ -128,6 +132,9 @@ graph_offset = Vector2(-109, -54)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vw1gn"]
 size = Vector2(32, 32)
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_5dlhi"]
+size = Vector2(16, 16)
+
 [node name="AmorphousPlasma" type="CharacterBody2D" node_paths=PackedStringArray("playerCheck")]
 position = Vector2(-24, -16)
 collision_layer = 2
@@ -170,3 +177,6 @@ collide_with_areas = true
 [node name="Hurtbox" parent="." node_paths=PackedStringArray("hurtboxOwner") instance=ExtResource("3_hvpip")]
 collision_layer = 34
 hurtboxOwner = NodePath("..")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("PlaceholderTexture2D_5dlhi")

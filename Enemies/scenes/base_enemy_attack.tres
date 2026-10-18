@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Attack" format=3 uid="uid://bdh5myiwxo78k"]
+
+[ext_resource type="Script" uid="uid://cvqijwvtsqmrc" path="res://MainCharacter/Scripts/weapons/attack.gd" id="1_mixjt"]
+
+[resource]
+script = ExtResource("1_mixjt")
+damage = 10
+hitlag_length = 0.2
+shake_strength = 6.0
+knockback_strength = 300.0
+knockback_duration = 0.2
+launch_angle = 30.0
+metadata/_custom_type_script = "uid://cvqijwvtsqmrc"

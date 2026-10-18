@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Attack" format=3 uid="uid://cxrbihrj17lyl"]
+
+[ext_resource type="Script" uid="uid://cvqijwvtsqmrc" path="res://MainCharacter/Scripts/weapons/attack.gd" id="1_bsgcl"]
+
+[resource]
+script = ExtResource("1_bsgcl")
+attack_name = "Up"
+damage = 12
+hitlag_length = 0.1
+shake_strength = 1.0
+metadata/_custom_type_script = "uid://cvqijwvtsqmrc"

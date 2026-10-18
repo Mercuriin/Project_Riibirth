@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cy3hdktjbl4gi"]
+
+[ext_resource type="Script" uid="uid://d1nt2yagiyf2a" path="res://GameAssets/RoomManager.cs" id="1_uvfrn"]
+
+[node name="RoomManager" type="Node2D" unique_id=402713445]
+script = ExtResource("1_uvfrn")

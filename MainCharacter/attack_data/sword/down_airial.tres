@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Attack" format=3 uid="uid://bchuw1honb2ye"]
+
+[ext_resource type="Script" uid="uid://cvqijwvtsqmrc" path="res://MainCharacter/Scripts/weapons/attack.gd" id="1_uwbxv"]
+
+[resource]
+script = ExtResource("1_uwbxv")
+attack_name = "Down_Airial"
+damage = 10
+hitlag_length = 0.1
+shake_strength = 1.0
+metadata/_custom_type_script = "uid://cvqijwvtsqmrc"

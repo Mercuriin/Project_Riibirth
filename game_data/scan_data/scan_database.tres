@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ScanDatabase" format=3 uid="uid://bptj6sko1kt25"]
+
+[ext_resource type="Script" uid="uid://bub4rq7qloyhh" path="res://GameAssets/systems/scan_database.gd" id="1_cumhx"]
+[ext_resource type="Resource" uid="uid://b4pixfmdf2vjr" path="res://game_data/scan_data/fauna/crawler.tres" id="1_dn3m4"]
+[ext_resource type="Resource" uid="uid://bp1mxywoj8ou7" path="res://game_data/scan_data/fauna/spitter.tres" id="2_cjooo"]
+[ext_resource type="Resource" uid="uid://bfc83i25kewfs" path="res://game_data/scan_data/fauna/sticky_crawler.tres" id="3_2fan0"]
+[ext_resource type="Resource" uid="uid://c62vnd5yngms8" path="res://game_data/scan_data/fauna/training_dummy.tres" id="4_27sgk"]
+
+[resource]
+script = ExtResource("1_cumhx")
+scan_directories = Array[String](["res://game_data/scan_data/fauna", "res://game_data/scan_data/flora", "res://game_data/scan_data/lore", "res://game_data/scan_data/technology"])
+entries = {
+"0": ExtResource("1_dn3m4"),
+"1": ExtResource("2_cjooo"),
+"2": ExtResource("3_2fan0"),
+"3": ExtResource("4_27sgk")
+}
+entry_count = 4
+metadata/_custom_type_script = "uid://bub4rq7qloyhh"

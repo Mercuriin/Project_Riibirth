@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ScanEntry" format=3 uid="uid://b4pixfmdf2vjr"]
+
+[ext_resource type="Script" uid="uid://dluev0dkrqv2n" path="res://GameAssets/systems/scan_entry.gd" id="1_vvh3x"]
+
+[resource]
+script = ExtResource("1_vvh3x")
+id = "0"
+title = "Larva"
+category = "Fauna"
+metadata/_custom_type_script = "uid://dluev0dkrqv2n"

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Attack" format=3 uid="uid://ch65o5bej3d2h"]
+
+[ext_resource type="Script" uid="uid://cvqijwvtsqmrc" path="res://MainCharacter/Scripts/weapons/attack.gd" id="1_bfr37"]
+
+[resource]
+script = ExtResource("1_bfr37")
+attack_name = "Forward_03"
+metadata/_custom_type_script = "uid://cvqijwvtsqmrc"

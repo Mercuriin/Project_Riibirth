@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://vpaoywrd5tp0"]
+
+[ext_resource type="Script" uid="uid://d2cldriaeefos" path="res://GameAssets/components/projectile.gd" id="1_f84gi"]
+[ext_resource type="Script" uid="uid://dj75m5h6qmg2m" path="res://GameAssets/components/hitbox.gd" id="2_1no73"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ixwfs"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_l13e4"]
+size = Vector2(3, 3)
+
+[node name="Projectile" type="Node2D" unique_id=1959589386]
+script = ExtResource("1_f84gi")
+metadata/_custom_type_script = "uid://d2cldriaeefos"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=864878052 node_paths=PackedStringArray("host")]
+collision_layer = 0
+collision_mask = 36
+script = ExtResource("2_1no73")
+host = NodePath("..")
+metadata/_custom_type_script = "uid://dj75m5h6qmg2m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1748426004]
+shape = SubResource("CircleShape2D_ixwfs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=87047205]
+texture = SubResource("PlaceholderTexture2D_l13e4")

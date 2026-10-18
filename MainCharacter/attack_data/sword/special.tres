@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Attack" format=3 uid="uid://bw3frs3uhapwu"]
+
+[ext_resource type="Script" uid="uid://cvqijwvtsqmrc" path="res://MainCharacter/Scripts/weapons/attack.gd" id="1_vnib4"]
+
+[resource]
+script = ExtResource("1_vnib4")
+attack_name = "Special"
+damage = 6
+hitlag_length = 0.05
+shake_strength = 1.0
+metadata/_custom_type_script = "uid://cvqijwvtsqmrc"

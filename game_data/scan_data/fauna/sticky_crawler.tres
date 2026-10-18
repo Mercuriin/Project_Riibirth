@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ScanEntry" format=3 uid="uid://bfc83i25kewfs"]
+
+[ext_resource type="Script" uid="uid://dluev0dkrqv2n" path="res://GameAssets/systems/scan_entry.gd" id="1_igl0w"]
+
+[resource]
+script = ExtResource("1_igl0w")
+id = "2"
+title = "Slime"
+category = "Fauna"
+metadata/_custom_type_script = "uid://dluev0dkrqv2n"
