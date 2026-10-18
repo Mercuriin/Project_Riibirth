@@ -12,4 +12,3 @@ class_name PatternElem2D
 @export var travel_delay: float = 0.0
 @export_range(0.0, 1.0) var rand_spread: float = 0.0
 @export var target_group: String = ""
-
